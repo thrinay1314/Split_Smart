@@ -4,9 +4,13 @@
   "description": "SplitSmart - MERN Stack Group Expense Splitting with UPI Settlements",
   "scripts": {
     "install-all": "npm install && npm install --prefix backend && npm install --prefix frontend",
+    "build": "npm install --prefix backend && npm install --prefix frontend && npm run build --prefix frontend",
     "server": "npm start --prefix backend",
     "client": "npm run dev --prefix frontend",
     "dev": "concurrently \"npm run server\" \"npm run client\""
+  },
+  "engines": {
+    "node": ">=18.0.0"
   },
   "dependencies": {
     "concurrently": "^8.2.2"

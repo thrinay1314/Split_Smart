@@ -227,3 +227,29 @@ SplitSmart runs an optimized Greedy Graph Debt Simplification algorithm inside `
    * Adjust balances: $D.\text{balance} \leftarrow D.\text{balance} + T$, $C.\text{balance} \leftarrow C.\text{balance} - T$.
    * Remove fully settled users ($|\text{balance}| < 0.01$), otherwise re-insert them maintaining the sorted order.
 5. **Termination**: Repeat until both lists are empty. This guarantees that all debts are settled in at most $N-1$ transactions (where $N$ is the number of participants).
+
+---
+
+## Render Deployment Guide
+
+When deploying SplitSmart to [Render](https://render.com), configure your services as follows to handle the monorepo structure:
+
+### 1. Backend Service (Web Service)
+* **Root Directory**: `backend` *(This isolates the backend environment)*
+* **Build Command**: `npm install`
+* **Start Command**: `node server.js`
+* **Environment Variables**:
+  * `NODE_VERSION`: `20` *(Ensures a modern Node runtime is used)*
+  * `MONGO_URI`: `mongodb+srv://...` *(Your MongoDB Atlas connection URI)*
+  * `JWT_SECRET`: `your_jwt_secret_key`
+  * `PORT`: `10000` *(Render sets this automatically, but good to declare)*
+  * `NODE_ENV`: `production`
+
+### 2. Frontend Service (Static Site)
+* **Root Directory**: `frontend` *(This isolates the frontend environment)*
+* **Build Command**: `npm install && npm run build`
+* **Publish Directory**: `dist`
+* **Environment Variables**:
+  * `NODE_VERSION`: `20`
+  * `VITE_API_URL`: `https://your-backend-subdomain.onrender.com/api` *(Your live backend URL)*
+
