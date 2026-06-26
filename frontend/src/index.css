@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+/* Custom FinTech Glow Utilities */
+.bg-slate-905 {
+  background-color: rgb(13, 19, 32);
+}
+
+.text-glow {
+  text-shadow: 0 0 10px rgba(99, 102, 241, 0.4);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(2, 6, 23);
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(30, 41, 59);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(79, 70, 229);
+}
+
+/* Glassmorphism backdrop overrides */
+.glass-panel {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.pulse-glow {
+  animation: pulse-glow 6s infinite ease-in-out;
+}
